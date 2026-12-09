@@ -51,7 +51,7 @@ function Detail({ chamber }) {
 
       <div className="detail-meta">
         <label>Status
-          <select id="chamber-status" className="input" value={chamber.status} disabled={!canManage} title={canManage ? undefined : 'Supervisors can change status'} onChange={(e) => setStatus(chamber.id, e.target.value)}>
+          <select id="chamber-status" className="input" value={chamber.status} disabled={!canManage} title={canManage ? undefined : 'Supervisors can change status'} onChange={(e) => { setStatus(chamber.id, e.target.value); track('chamber_status_changed', { chamber_id: chamber.id, previous_status: chamber.status, new_status: e.target.value, progress: chamber.progress }) }}>
             {Object.entries(statusMeta).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
           </select>
         </label>
