@@ -4,4 +4,7 @@ dist/
 .env
 .env.*
 npm-debug.log*
+# Pendo build tracking: generated runtime module and private build manifest
+src/pendo-build.js
+.pendo-build/
 .DS_Store
