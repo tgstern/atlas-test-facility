@@ -247,7 +247,14 @@ export function Palette({ onClose }) {
     [allChambers],
   )
   const list = items.filter((i) => i.label.toLowerCase().includes(q.toLowerCase())).slice(0, 8)
-  const go = (item) => {
+  const go = (item, method) => {
+    track('jump_to_result_opened', {
+      query: q.trim().slice(0, 100),
+      result_type: item.hint,
+      result_position: list.indexOf(item) + 1,
+      results_count: list.length,
+      selection_method: method,
+    })
     onClose()
     navigate(item.to)
   }
@@ -263,13 +270,13 @@ export function Palette({ onClose }) {
         onKeyDown={(e) => {
           if (e.key === 'ArrowDown') { e.preventDefault(); setCursor((c) => Math.min(c + 1, list.length - 1)) }
           if (e.key === 'ArrowUp') { e.preventDefault(); setCursor((c) => Math.max(c - 1, 0)) }
-          if (e.key === 'Enter' && list[cursor]) go(list[cursor])
+          if (e.key === 'Enter' && list[cursor]) go(list[cursor], 'keyboard')
         }}
       />
       <ul className="palette-list">
         {list.map((item, i) => (
           <li key={item.label + item.hint}>
-            <button className={i === cursor ? 'on' : ''} onMouseEnter={() => setCursor(i)} onClick={() => go(item)}>
+            <button className={i === cursor ? 'on' : ''} onMouseEnter={() => setCursor(i)} onClick={() => go(item, 'click')}>
               <span>{item.label}</span>
               <small>{item.hint}</small>
             </button>
